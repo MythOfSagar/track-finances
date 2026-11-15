@@ -143,20 +143,20 @@ function SpendingTooltip({ active, payload, label }) {
 }
 function SpendingLine({ data }) {
   const chartRef = useRef(null)
-  const [chartReset, setChartReset] = useState(0)
+  const [tooltipVisible, setTooltipVisible] = useState(true)
   useEffect(() => {
     const dismissOutsideChart = (event) => {
-      if (chartRef.current && !chartRef.current.contains(event.target)) setChartReset(value => value + 1)
+      if (chartRef.current && !chartRef.current.contains(event.target)) setTooltipVisible(false)
     }
     document.addEventListener('pointerdown', dismissOutsideChart)
     return () => document.removeEventListener('pointerdown', dismissOutsideChart)
   }, [])
   if (!data.length) return <div className="chart-empty">Add a purchase date or subscription date range to see spending over time.</div>
-  return <div className="line-chart" ref={chartRef}><ResponsiveContainer width="100%" height="100%"><LineChart key={chartReset} data={data} margin={{ top: 18, right: 18, left: 18, bottom: 8 }}>
+  return <div className="line-chart" ref={chartRef} onPointerDown={() => setTooltipVisible(true)}><ResponsiveContainer width="100%" height="100%"><LineChart data={data} margin={{ top: 18, right: 18, left: 18, bottom: 8 }}>
     <CartesianGrid stroke="#ffffff12" vertical={false}/>
     <XAxis dataKey="label" tick={{ fill: '#91a49a', fontSize: 11, fontFamily: 'DM Mono, monospace' }} tickLine={false} axisLine={{ stroke: '#ffffff24' }} minTickGap={35} interval="preserveStartEnd" />
     <YAxis tickFormatter={value=>money(value,true)} tick={{ fill: '#91a49a', fontSize: 10, fontFamily: 'DM Mono, monospace' }} tickLine={false} axisLine={false} width={74} />
-    <Tooltip content={<SpendingTooltip/>} trigger="click" cursor={{ stroke: '#d8dda766', strokeDasharray: '4 4' }} />
+    <Tooltip active={tooltipVisible} content={<SpendingTooltip/>} trigger="click" cursor={{ stroke: '#d8dda766', strokeDasharray: '4 4' }} />
     <Line type="monotone" dataKey="value" stroke="#a9cc9b" strokeWidth={3} dot={{ r: 3, fill: '#d8dda7', stroke: '#213b35', strokeWidth: 2 }} activeDot={{ r: 7, fill: '#fff2ad', stroke: '#263d35', strokeWidth: 2 }} />
   </LineChart></ResponsiveContainer></div>
 }
