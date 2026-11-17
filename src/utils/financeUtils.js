@@ -61,6 +61,21 @@ const parseMonth = (value) => {
   if (year < 100) year += year >= 70 ? 1900 : 2000
   return { year, month }
 }
+export const matchesDateRange = (item, rangeStart, rangeEnd) => {
+  const date = String(item.Date || '').trim()
+  if (!date) return true
+  const parseRange = value => {
+    const match = String(value || '').match(/^(\d{4})-(\d{2})$/)
+    return match ? Number(match[1]) * 12 + Number(match[2]) : null
+  }
+  const start = parseRange(rangeStart), end = parseRange(rangeEnd)
+  const parts = date.split('_to_')
+  const first = parseMonth(parts[0]), last = parts.length > 1 ? parseMonth(parts[1]) : first
+  if (!first) return true
+  const firstValue = first.year * 12 + first.month
+  const lastValue = /^12\/99$/.test(parts.at(-1)) ? Infinity : last ? last.year * 12 + last.month : firstValue
+  return (start === null || lastValue >= start) && (end === null || firstValue <= end)
+}
 export const spendingTimeline = (items = [], grouping = 'month', now = new Date(), rangeStart = '', rangeEnd = '') => {
   const totals = new Map()
   const current = new Date(now.getFullYear(), now.getMonth(), 1)
