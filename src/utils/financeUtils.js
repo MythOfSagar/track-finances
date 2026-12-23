@@ -76,6 +76,37 @@ export const matchesDateRange = (item, rangeStart, rangeEnd) => {
   const lastValue = /^12\/99$/.test(parts.at(-1)) ? Infinity : last ? last.year * 12 + last.month : firstValue
   return (start === null || lastValue >= start) && (end === null || firstValue <= end)
 }
+export const salaryTimeline = (items = [], now = new Date()) => {
+  const totals = new Map()
+  const labels = new Map()
+  const current = new Date(now.getFullYear(), now.getMonth(), 1)
+  let earliest = null
+  items.filter(item => item.Essense === 'Salary').forEach(item => {
+    const parts = String(item.Date || '').trim().split('_to_')
+    const start = parseMonth(parts[0])
+    const end = parts.length > 1 ? parseMonth(parts.at(-1)) : start
+    if (!start || !end) return
+    const first = new Date(start.year, start.month - 1, 1)
+    const requestedLast = new Date(end.year, end.month - 1, 1)
+    const last = requestedLast > current ? current : requestedLast
+    if (last < first) return
+    if (!earliest || first < earliest) earliest = first
+    const midpoint = new Date(first.getFullYear(), first.getMonth() + Math.floor(((last.getFullYear() - first.getFullYear()) * 12 + last.getMonth() - first.getMonth()) / 2), 1)
+    const midpointKey = `${midpoint.getFullYear()}-${String(midpoint.getMonth() + 1).padStart(2, '0')}`
+    labels.set(midpointKey, [...(labels.get(midpointKey) || []), item.For])
+    for (const date = new Date(first); date <= last; date.setMonth(date.getMonth() + 1)) {
+      const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
+      totals.set(key, (totals.get(key) || 0) + number(item['Monthly Release']))
+    }
+  })
+  if (!earliest) return []
+  const rows = []
+  for (const date = new Date(earliest); date <= current; date.setMonth(date.getMonth() + 1)) {
+    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
+    rows.push({ label: date.toLocaleDateString('en-IN', { month: 'short', year: '2-digit' }), value: totals.get(key) || 0, employer: (labels.get(key) || []).join(', ') })
+  }
+  return rows
+}
 export const spendingTimeline = (items = [], grouping = 'month', now = new Date(), rangeStart = '', rangeEnd = '') => {
   const totals = new Map()
   const current = new Date(now.getFullYear(), now.getMonth(), 1)

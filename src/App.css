@@ -89,3 +89,5 @@ tbody td{font-size:11px}
 .chart-controls{display:flex;align-items:end;gap:10px}.chart-controls>label{display:grid;gap:4px;color:#98aaa0;font-size:9px}.chart-controls input{width:132px;padding:6px 8px;border:1px solid #ffffff18;border-radius:7px;background:#07161966;color:#d8e6d1;color-scheme:dark;font:10px 'DM Mono',monospace}.chart-controls input:focus{outline:1px solid #a9c39488}@media(max-width:720px){.chart-controls{flex-wrap:wrap;justify-content:flex-end}.chart-controls input{width:120px}}
 
 .line-chart .recharts-tooltip-wrapper{pointer-events:auto!important}.chart-point-items{touch-action:pan-y;cursor:default}
+
+.salary-trend{padding:22px;margin-bottom:24px}.salary-trend .panel-heading{margin-bottom:12px}.salary-trend h3{margin-top:5px;color:#edf0e7;font:500 18px Manrope,sans-serif}.store-tabs{margin-bottom:20px}

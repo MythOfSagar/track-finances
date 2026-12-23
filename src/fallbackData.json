@@ -23,5 +23,35 @@
 {"For":"Fiber Broadband Plan","To Give":"14112","Amount Given":"1176","Percent Given":"8.3","Amount Remain":"12936","Percent Remain":"91.7","Monthly Release":"588","Months Remained":"22","Method ":"588 billed monthly","Essense":"Release","Date":"10/26_to_09/28","Is Subscription":"TRUE","Type":"Spending"},
 {"For":"Co-working Desk Rental","To Give":"24000","Amount Given":"24000","Percent Given":"100","Amount Remain":"0","Percent Remain":"0","Monthly Release":"1000","Months Remained":"0","Method ":"paid in full","Essense":"Release","Date":"12/24_to_11/26","Is Subscription":"TRUE","Type":"Spending"},
 {"For":"Ergonomic Standing Desk","To Give":"35000","Amount Given":"35000","Percent Given":"100","Amount Remain":"0","Percent Remain":"0","Monthly Release":"0.1","Months Remained":"0","Method ":"paid in full","Essense":"Release","Date":"03/26","Is Subscription":"","Type":"Spending"},
-{"For":"Mesh Office Chair","To Give":"28000","Amount Given":"28000","Percent Given":"100","Amount Remain":"0","Percent Remain":"0","Monthly Release":"0.1","Months Remained":"0","Method ":"paid in full","Essense":"Release","Date":"04/26","Is Subscription":"","Type":"Spending"}
+{"For":"Mesh Office Chair","To Give":"28000","Amount Given":"28000","Percent Given":"100","Amount Remain":"0","Percent Remain":"0","Monthly Release":"0.1","Months Remained":"0","Method ":"paid in full","Essense":"Release","Date":"04/26","Is Subscription":"","Type":"Spending"},
+ {
+        "For": "Apple",
+        "To Give": "",
+        "Amount Given": "",
+        "Percent Given": "",
+        "Amount Remain": "",
+        "Percent Remain": "",
+        "Monthly Release": "56500",
+        "Months Remained": "",
+        "Method ": "",
+        "Essense": "Salary",
+        "Date": "07\/19_to_01\/20",
+        "Is Subscription": "",
+        "Type": ""
+    },
+    {
+        "For": "Microsoft",
+        "To Give": "",
+        "Amount Given": "",
+        "Percent Given": "",
+        "Amount Remain": "",
+        "Percent Remain": "",
+        "Monthly Release": "87000",
+        "Months Remained": "",
+        "Method ": "",
+        "Essense": "Salary",
+        "Date": "05\/21_to_02\/22",
+        "Is Subscription": "",
+        "Type": ""
+    }
 ]
