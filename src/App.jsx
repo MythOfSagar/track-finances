@@ -255,7 +255,7 @@ function App() {
   const rangeFinances = useMemo(() => finances.filter(item => item.Essense !== 'Salary' && matchesDateRange(item, spendStart, spendEnd)), [finances, spendStart, spendEnd])
   const salaryTrend = useMemo(() => salaryTimeline(finances), [finances])
   const all = metrics(rangeFinances)
-  const spendTrend = useMemo(() => spendingTimeline(rangeFinances.filter(item => item.Essense === 'Release' && item.Type === 'Spending'), spendGrouping, new Date(), spendStart, spendEnd), [rangeFinances, spendGrouping, spendStart, spendEnd])
+  const spendTrend = useMemo(() => spendingTimeline(rangeFinances.filter(item => item.Essense === 'Release' && ['Spending', 'CIBILReturn', 'NonCIBILReturn'].includes(item.Type)), spendGrouping, new Date(), spendStart, spendEnd), [rangeFinances, spendGrouping, spendStart, spendEnd])
   const filtered = useMemo(() => {
     let rows = rangeFinances.filter(item => itemName(item).toLowerCase().includes(search.toLowerCase()))
     if (view === 'Release') rows = rows.filter(item => normalizedValue(item.Type) !== 'saving' && normalizedValue(item.Essense) !== 'salary')
